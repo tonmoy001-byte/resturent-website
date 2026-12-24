@@ -24,14 +24,18 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
     try { webgl = Boolean(document.createElement("canvas").getContext("webgl2") ?? document.createElement("canvas").getContext("webgl")); } catch { webgl = false; }
     if (reduced || weak || !webgl) { /* capability check can only run client-side */ setFallback(true); return; } // eslint-disable-line react-hooks/set-state-in-effect
     gsap.registerPlugin(ScrollTrigger);
-    const tween = gsap.to(progress, {
-      current: 1, ease: "none",
+    // One scrubbed timeline: camera pulls away from the table (progress)
+    // while headline/CTAs recede — the philosophy panel rises over both.
+    const tl = gsap.timeline({
       scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
     });
-    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
+    tl.to(progress, { current: 1, ease: "none" }, 0)
+      .to("[data-hero-copy]", { y: -72, opacity: 0, ease: "none" }, 0.35)
+      .to("[data-hero-hint]", { opacity: 0, ease: "none" }, 0.1);
+    return () => { tl.scrollTrigger?.kill(); tl.kill(); };
   }, []);
   return (
-    <section ref={section} className="relative h-[210vh] bg-charcoal text-ivory">
+    <section ref={section} className="relative h-[210vh] bg-charcoal text-ivory motion-reduce:h-screen">
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="absolute inset-0 opacity-90">
           {fallback ? (
@@ -39,7 +43,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
           ) : <PlateScene progress={progress} />}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(25,26,24,.88),transparent_62%)]" />
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pt-20 md:px-10">
+        <div data-hero-copy className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pt-20 md:px-10">
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</motion.p>
           <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }} className="display mt-6 max-w-3xl text-6xl leading-[0.98] sm:text-7xl lg:text-8xl">
             {headline}
@@ -51,7 +55,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
             <Link href="/menu" className="btn btn-gold">Explore Our Menu</Link>
             <Link href="/reservations" className="btn btn-outline">Reserve Your Table</Link>
           </motion.div>
-          <p className="absolute bottom-8 left-5 text-xs uppercase tracking-[.3em] text-ivory/50 md:left-10">Scroll to enter</p>
+          <p data-hero-hint className="absolute bottom-8 left-5 text-xs uppercase tracking-[.3em] text-ivory/50 md:left-10">Scroll to enter</p>
           <p className="absolute bottom-8 right-5 hidden text-xs text-ivory/40 md:right-10 md:block">Sample 3D composition</p>
         </div>
       </div>

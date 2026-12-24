@@ -1,12 +1,12 @@
 "use client";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 type Progress = { current: number };
 
-function Steam() {
+function Steam({ progress }: { progress: Progress }) {
   const ref = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
     const arr = new Float32Array(150 * 3);
@@ -21,6 +21,8 @@ function Steam() {
     if (!ref.current) return;
     ref.current.position.y = 0.35 + ((clock.elapsedTime * 0.12) % 0.7);
     ref.current.rotation.y = clock.elapsedTime * 0.05;
+    // Steam settles as the camera pulls away.
+    (ref.current.material as THREE.PointsMaterial).opacity = 0.22 * (1 - progress.current * 0.65);
   });
   return (
     <points ref={ref}>
@@ -37,9 +39,9 @@ function Dish({ progress }: { progress: Progress }) {
   useFrame(({ clock, pointer }) => {
     if (!group.current) return;
     const t = progress.current;
-    group.current.rotation.y = clock.elapsedTime * 0.08 + t * Math.PI * 0.9 + pointer.x * 0.12;
-    group.current.position.y = -0.55 + Math.sin(clock.elapsedTime * 0.7) * 0.045 - t * 0.25;
-    group.current.position.x = (narrow ? 0.25 : 0.9) - t * 1.7;
+    group.current.rotation.y = clock.elapsedTime * 0.08 * (1 - t * 0.7) + t * Math.PI * 0.45 + pointer.x * 0.12 * (1 - t);
+    group.current.position.y = -0.55 + Math.sin(clock.elapsedTime * 0.7) * 0.045 * (1 - t) - t * 0.18;
+    group.current.position.x = (narrow ? 0.25 : 0.9) - t * (narrow ? 0.25 : 0.55);
     const sc = narrow ? 0.72 : 1; group.current.scale.setScalar(sc);
   });
   return (
@@ -62,7 +64,7 @@ function Dish({ progress }: { progress: Progress }) {
         return <mesh key={i} position={[Math.cos(a) * 0.55, 0.82 + (i % 3) * 0.05, Math.sin(a) * 0.4]} rotation={[0.7, a, 0.4]}><coneGeometry args={[0.055, 0.34, 8]} /><meshStandardMaterial color="#4c6b3c" roughness={0.6} /></mesh>;
       })}
       <mesh position={[0.28, 0.92, 0.08]} rotation={[0.4, 0.3, 0.8]}><planeGeometry args={[0.34, 0.2]} /><meshStandardMaterial color="#d9bc7a" metalness={0.9} roughness={0.22} side={THREE.DoubleSide} /></mesh>
-      <Steam />
+      <Steam progress={progress} />
     </group>
   );
 }
@@ -71,16 +73,32 @@ function Rig({ progress }: { progress: Progress }) {
   const { camera } = useThree();
   useFrame(({ pointer }) => {
     const t = progress.current;
-    const target = new THREE.Vector3(pointer.x * 0.55, 1.15 + pointer.y * 0.3 - t * 0.35, 7.4 - t * 1.7);
+    // Pull away from the dining table: dolly out, rise, tilt down so the
+    // table, arch and room reveal as the philosophy panel rises.
+    const target = new THREE.Vector3(
+      pointer.x * 0.55 * (1 - t),
+      1.15 + pointer.y * 0.3 * (1 - t) + t * 1.05,
+      7.4 + t * 3.1,
+    );
     camera.position.lerp(target, 0.045);
-    camera.lookAt(0.35 - t * 0.5, 0.05, 0);
+    camera.lookAt(0.35 - t * 0.35, 0.05 - t * 0.3, 0);
   });
   return null;
 }
 
 export default function PlateScene({ progress }: { progress: Progress }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(true);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting), { threshold: 0.02 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 1.15, 7.4], fov: 42 }} gl={{ antialias: true, alpha: true }} style={{ background: "transparent" }}>
+    <div ref={wrap} className="h-full w-full">
+    <Canvas frameloop={active ? "always" : "never"} dpr={[1, 1.5]} camera={{ position: [0, 1.15, 7.4], fov: 42 }} gl={{ antialias: true, alpha: true }} style={{ background: "transparent" }}>
       <fog attach="fog" args={["#191a18", 8, 15]} />
       <ambientLight intensity={0.55} />
       <spotLight position={[4, 6, 5]} angle={0.5} penumbra={1} intensity={180} color="#ffe3b3" />
@@ -93,5 +111,6 @@ export default function PlateScene({ progress }: { progress: Progress }) {
       <ContactShadows position={[0.6, -1.25, 0]} opacity={0.55} scale={11} blur={2.6} far={3} color="#000000" />
       <Rig progress={progress} />
     </Canvas>
+    </div>
   );
 }
