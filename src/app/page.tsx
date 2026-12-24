@@ -8,6 +8,7 @@ import { featuredItems, getMenuCatalog } from "@/lib/menu/repository";
 import { getSiteContent } from "@/lib/content/settings";
 import { getApprovedReviews } from "@/lib/admin/queries";
 import { isDatabaseConfigured } from "@/lib/db/client";
+import { SAMPLE_IMAGES } from "../lib/sample-images";
 
 export const revalidate = 300;
 
@@ -34,10 +35,10 @@ export default async function HomePage() {
           </Reveal>
           <Reveal delay={0.15} className="relative lg:col-span-7">
             <div className="relative aspect-[4/3] overflow-hidden">
-              <Image src="/images/sample/interior.jpg" alt="Sample photo of dishes being served in a restaurant" fill className="object-cover" sizes="(min-width:1024px) 58vw, 100vw" />
+              <Image src={SAMPLE_IMAGES["interior.jpg"]} alt="Sample photo of dishes being served in a restaurant" fill className="object-cover" sizes="(min-width:1024px) 58vw, 100vw" />
             </div>
             <div className="relative -mt-24 ml-auto w-52 border-8 border-ivory md:-mt-36 md:w-72">
-              <Image src="/images/sample/dessert.jpg" alt="Sample photo of a plated dessert" width={720} height={540} className="object-cover" />
+              <Image src={SAMPLE_IMAGES["dessert.jpg"]} alt="Sample photo of a plated dessert" width={720} height={540} className="object-cover" />
             </div>
             <p className="mt-3 text-right text-xs text-warm-grey">Sample photography</p>
           </Reveal>
@@ -78,7 +79,7 @@ export default async function HomePage() {
       <section className="bg-olive text-ivory">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
           <div className="relative min-h-[420px]">
-            <Image src="/images/sample/chef.jpg" alt="Sample photo of a chef at work in the kitchen" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
+            <Image src={SAMPLE_IMAGES["chef.jpg"]} alt="Sample photo of a chef at work in the kitchen" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
           </div>
           <Reveal className="flex flex-col justify-center px-5 py-20 md:px-14">
             <p className="text-xs uppercase tracking-[.35em] text-gold">The craft</p>
@@ -116,7 +117,7 @@ export default async function HomePage() {
       {/* Atmosphere */}
       <section className="relative">
         <div className="relative h-[68vh] min-h-[440px]">
-          <Image src="/images/sample/garden.jpg" alt="Sample overhead photo of a composed dish and fresh ingredients" fill className="object-cover" sizes="100vw" />
+          <Image src={SAMPLE_IMAGES["garden.jpg"]} alt="Sample overhead photo of a composed dish and fresh ingredients" fill className="object-cover" sizes="100vw" />
           <div className="absolute inset-0 bg-charcoal/45" />
           <Reveal className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-ivory">
             <p className="text-xs uppercase tracking-[.35em] text-gold">The room</p>

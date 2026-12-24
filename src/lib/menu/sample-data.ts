@@ -4,6 +4,7 @@
 // the UI shows a sample notice wherever this data appears. Real menu/prices
 // replace this in admin (Phase 7). Photos: Pexels, see public/images/sample/SOURCES.md.
 import type { MenuCatalog, MenuItemDTO } from "./types";
+import { sampleImageUrl } from "../sample-images";
 
 export const SAMPLE_CATEGORIES = [
   ["starters", "Starters", "Small plates to begin."],
@@ -75,7 +76,7 @@ export function sampleCatalog(): MenuCatalog {
     preparationInfo: r.prep ?? null,
     isAvailable: r.available !== false, isFeatured: Boolean(r.featured), isSample: true,
     sortOrder: i,
-    images: [{ url: `/images/sample/${r.img}`, alt: `Sample photo — ${r.name}` }],
+    images: [{ url: sampleImageUrl(r.img), alt: `Sample photo — ${r.name}` }],
     variants: (r.variants ?? []).map(([name, priceDelta], vi) => ({
       id: `${r.slug}-variant-${vi}`, name, priceDelta, isDefault: vi === 0,
     })),

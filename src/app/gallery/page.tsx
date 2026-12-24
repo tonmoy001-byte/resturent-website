@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GalleryExplorer } from "@/components/gallery/gallery-explorer";
 import { getGallery } from "@/lib/gallery/repository";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Food, interior, kitchen, events and dining moments at Food Park, Bangladesh.",
-  openGraph: { title: "Gallery · Food Park", description: "Moments, composed.", images: ["/images/sample/interior.jpg"] },
+  openGraph: { title: "Gallery · Food Park", description: "Moments, composed.", images: [SAMPLE_IMAGES["interior.jpg"]] },
 };
 
 export default async function GalleryPage() {

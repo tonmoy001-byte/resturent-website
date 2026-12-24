@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const metadata: Metadata = {
   title: "Our Story",
   description: "The Food Park story — philosophy, culinary approach, ingredients, hospitality and atmosphere. Fine dining in Bangladesh.",
-  openGraph: { title: "Our Story · Food Park", description: "More than dining. An experience.", images: ["/images/sample/interior.jpg"] },
+  openGraph: { title: "Our Story · Food Park", description: "More than dining. An experience.", images: [SAMPLE_IMAGES["interior.jpg"]] },
 };
 
 // Placeholder editorial copy: clearly labelled, admin-editable in Phase 7.
@@ -15,27 +16,27 @@ const SECTIONS = [
   {
     id: "philosophy", eyebrow: "Philosophy", title: "More Than Dining. An Experience.",
     body: "Placeholder copy — final story to be supplied by the restaurant. Food Park is being shaped around a simple belief: a meal should be composed, not merely served. Every plate, pause and pour is part of one quiet piece of theatre.",
-    image: "/images/sample/interior.jpg", alt: "Sample photo of a restaurant interior",
+    image: SAMPLE_IMAGES["interior.jpg"], alt: "Sample photo of a restaurant interior",
   },
   {
     id: "culinary-approach", eyebrow: "Culinary Approach", title: "Cooked with Intention",
     body: "Placeholder copy — final story to be supplied. The kitchen works in small, deliberate movements: seasonal produce, patient stocks, fire where fire belongs, and restraint everywhere else. Technique serves flavour, never the reverse.",
-    image: "/images/sample/chef.jpg", alt: "Sample photo of a chef at work",
+    image: SAMPLE_IMAGES["chef.jpg"], alt: "Sample photo of a chef at work",
   },
   {
     id: "ingredients", eyebrow: "Ingredients", title: "Honest Ingredients, Honoured Simply",
     body: "Placeholder copy — final sourcing story to be supplied. Exceptional ingredients need little disguise. We choose carefully, prepare thoughtfully, and let each element speak in its own voice on the plate.",
-    image: "/images/sample/garden.jpg", alt: "Sample photo of a composed vegetable dish",
+    image: SAMPLE_IMAGES["garden.jpg"], alt: "Sample photo of a composed vegetable dish",
   },
   {
     id: "hospitality", eyebrow: "Hospitality", title: "Warmth Without Ceremony",
     body: "Placeholder copy — final story to be supplied. Fine dining should never feel stiff. Service at Food Park aims to be attentive, unhurried and genuinely warm — the kind of welcome that turns a table into an evening.",
-    image: "/images/sample/table.jpg", alt: "Sample photo of a set dining table",
+    image: SAMPLE_IMAGES["table.jpg"], alt: "Sample photo of a set dining table",
   },
   {
     id: "atmosphere", eyebrow: "Atmosphere", title: "An Evening, Composed",
     body: "Placeholder copy — final story to be supplied. Low light, considered space, and room to linger. The room is designed the way the menu is written: generous, calm, and quietly luxurious.",
-    image: "/images/sample/hero-fallback.jpg", alt: "Sample photo of an evening dining setting",
+    image: SAMPLE_IMAGES["hero-fallback.jpg"], alt: "Sample photo of an evening dining setting",
   },
 ];
 

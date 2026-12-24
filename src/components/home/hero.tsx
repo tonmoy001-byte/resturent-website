@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 const PlateScene = dynamic(() => import("@/components/three/plate-scene"), {
   ssr: false,
@@ -34,7 +35,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="absolute inset-0 opacity-90">
           {fallback ? (
-            <Image src="/images/sample/hero-fallback.jpg" alt="Sample photo of a plated fine-dining dish" fill priority className="object-cover opacity-55" />
+            <Image src={SAMPLE_IMAGES["hero-fallback.jpg"]} alt="Sample photo of a plated fine-dining dish" fill priority className="object-cover opacity-55" />
           ) : <PlateScene progress={progress} />}
         </div>
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_left,rgba(25,26,24,.88),transparent_62%)]" />

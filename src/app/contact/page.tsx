@@ -3,12 +3,13 @@ import Link from "next/link";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { getContactInfo } from "@/lib/gallery/repository";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact Food Park, Bangladesh — private dining, events and enquiries. Address, phone and hours to be confirmed.",
-  openGraph: { title: "Contact · Food Park", description: "We would love to hear from you.", images: ["/images/sample/interior.jpg"] },
+  openGraph: { title: "Contact · Food Park", description: "We would love to hear from you.", images: [SAMPLE_IMAGES["interior.jpg"]] },
 };
 
 export default async function ContactPage() {

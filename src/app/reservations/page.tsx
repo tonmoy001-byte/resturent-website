@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ReservationForm } from "@/components/reservations/reservation-form";
 import { getReservationSettings } from "@/lib/reservations/repository";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Reservations",
   description: "Reserve your table at Food Park, Bangladesh. Choose a date, time and party size — requests are reviewed and confirmed by the restaurant.",
-  openGraph: { title: "Reservations · Food Park", description: "Your table awaits.", images: ["/images/sample/table.jpg"] },
+  openGraph: { title: "Reservations · Food Park", description: "Your table awaits.", images: [SAMPLE_IMAGES["table.jpg"]] },
 };
 
 export default async function ReservationsPage() {
@@ -33,7 +34,7 @@ export default async function ReservationsPage() {
             )}
           </div>
           <figure className="relative hidden aspect-[4/3] overflow-hidden lg:block">
-            <Image src="/images/sample/table.jpg" alt="Sample photo of a set dining table"
+            <Image src={SAMPLE_IMAGES["table.jpg"]} alt="Sample photo of a set dining table"
               fill sizes="380px" className="object-cover" />
             <figcaption className="absolute bottom-3 left-3 bg-charcoal/80 px-2.5 py-1 text-[11px] uppercase tracking-[.2em] text-ivory">
               Sample

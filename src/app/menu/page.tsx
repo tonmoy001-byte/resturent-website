@@ -3,12 +3,13 @@ import Image from "next/image";
 import { MenuExplorer } from "@/components/menu/menu-explorer";
 import { parseMenuFilters } from "@/lib/menu/filters";
 import { getMenuCatalog } from "@/lib/menu/repository";
+import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Our Menu",
   description: "Explore the Food Park menu — starters, seafood, pasta, biryani and more, composed with intention in Bangladesh.",
-  openGraph: { title: "Our Menu · Food Park", images: ["/images/sample/salmon.jpg"] },
+  openGraph: { title: "Our Menu · Food Park", images: [SAMPLE_IMAGES["salmon.jpg"]] },
 };
 
 export default async function MenuPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

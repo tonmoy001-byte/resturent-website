@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteNav } from "@/components/layout/site-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { CartProvider } from "@/components/cart/cart-provider";
+import { SAMPLE_IMAGES } from "../lib/sample-images";
 
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-cormorant", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Food Park — Fine Dining in Bangladesh", template: "%s · Food Park" },
   description: "Food Park is a premium fine-dining restaurant in Bangladesh. Explore the menu, reserve your table, and order online.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  openGraph: { title: "Food Park", description: "An artful expression of taste.", type: "website", images: ["/images/sample/hero-fallback.jpg"] },
+  openGraph: { title: "Food Park", description: "An artful expression of taste.", type: "website", images: [SAMPLE_IMAGES["hero-fallback.jpg"]] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
