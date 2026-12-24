@@ -40,7 +40,7 @@
   },
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "prisma generate && next build",
     "db:deploy": "prisma migrate deploy",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
@@ -51,7 +51,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "admin:create": "tsx scripts/create-admin.ts"
+    "admin:create": "tsx scripts/create-admin.ts",
+    "postinstall": "prisma generate"
   },
   "version": "0.1.0"
 }
