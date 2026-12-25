@@ -19,10 +19,20 @@ export function SiteNav() {
   const { count, openDrawer } = useCart();
   const reduceMotion = useReducedMotion();
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // On home the nav stays transparent through the hero fly-through and
+    // turns solid as Philosophy arrives (hero travel ≈170svh desktop /
+    // 130svh mobile); elsewhere/reduced-motion it solidifies immediately.
+    const onScroll = () => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const limit = isHome && !reduced
+        ? window.innerHeight * (window.innerWidth >= 1024 ? 1.6 : 1.2)
+        : 40;
+      setScrolled(window.scrollY > limit);
+    };
     onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, [isHome]);
   const solid = scrolled || !isHome || open;
   if (pathname.startsWith("/admin")) return null; // admin has its own shell
   return (

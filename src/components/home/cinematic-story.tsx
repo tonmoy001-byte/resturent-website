@@ -40,19 +40,21 @@ export function CinematicStory({ children }: { children: React.ReactNode }) {
           CHAPTERS.forEach((chapter, i) => {
             ScrollTrigger.create({
               trigger: `[data-story="${chapter.id}"]`,
-              start: "top 55%", end: "bottom 55%",
+              // Philosophy activates on fly-through arrival, not while it
+              // is still rising underneath the hero.
+              start: chapter.id === "philosophy" ? "top 18%" : "top 55%", end: "bottom 55%",
               onToggle: (self) => { if (self.isActive) setActive(i); },
             });
           });
           ScrollTrigger.create({
-            trigger: '[data-story="philosophy"]', start: "top 90%",
+            trigger: '[data-story="philosophy"]', start: "top 35%",
             endTrigger: '[data-story="reservation"]', end: "bottom 40%",
             onToggle: (self) => { if (!self.isActive) setActive(-1); },
           });
 
           // 1 · Hero → Philosophy: ivory panel rises over the pulling-back
           // camera; editorial images settle from a clipped inset as one group.
-          gsap.timeline({ scrollTrigger: scrub('[data-story="philosophy"]', "top bottom", "top 25%") })
+          gsap.timeline({ scrollTrigger: scrub('[data-story="philosophy"]', "top bottom", "top 8%") })
             .fromTo('[data-story-panel]', { borderTopLeftRadius: desktop ? 56 : 28, borderTopRightRadius: desktop ? 56 : 28 },
               { borderTopLeftRadius: 0, borderTopRightRadius: 0, ease: "none" }, 0)
             .fromTo('[data-philosophy-images]', { clipPath: "inset(10% 6% 10% 6%)" },

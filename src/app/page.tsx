@@ -30,8 +30,8 @@ export default async function HomePage() {
     <CinematicStory>
       <Hero headline={content.heroHeadline} subtext={content.heroSubtext} />
 
-      {/* 01 · Restaurant Philosophy — ivory panel rises over the hero */}
-      <section data-story="philosophy" className="relative z-20 -mt-[42vh] md:-mt-[55vh] motion-reduce:mt-0">
+      {/* 01 · Restaurant Philosophy — revealed underneath as the camera passes through the dish arch */}
+      <section data-story="philosophy" className="relative z-20 -mt-[100svh] motion-reduce:mt-0">
         <div data-story-panel className="bg-ivory shadow-[0_-30px_60px_rgba(25,26,24,.35)]">
           <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-36">
             <div className="grid items-start gap-14 lg:grid-cols-12">
