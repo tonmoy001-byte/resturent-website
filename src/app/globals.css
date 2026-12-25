@@ -39,6 +39,22 @@ body { background: var(--color-ivory); color: var(--color-charcoal); font-family
 }
 .hero-kenburns-a { animation: hero-kenburns-a 16s ease-in-out infinite alternate; will-change: transform; }
 .hero-kenburns-b { animation: hero-kenburns-b 16s ease-in-out infinite alternate; will-change: transform; }
+/* Hero dish centerpiece: slow idle sway + rising steam (transform/opacity). */
+@keyframes hero-dish-sway {
+  from { transform: translateY(0) rotate(-0.35deg); }
+  to { transform: translateY(-10px) rotate(0.35deg); }
+}
+.hero-dish-sway { animation: hero-dish-sway 7s ease-in-out infinite alternate; will-change: transform; }
+@keyframes hero-steam {
+  0% { transform: translateY(14px) scaleX(1); opacity: 0; }
+  35% { opacity: .55; }
+  100% { transform: translateY(-34px) scaleX(1.7); opacity: 0; }
+}
+.hero-steam { animation: hero-steam 4.2s ease-in-out infinite; opacity: 0; will-change: transform, opacity; }
+/* Nav reservation/order button: refined gold sheen sweep on hover. */
+.btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(247,244,237,.55) 50%, transparent 65%); transform: translateX(-120%); transition: transform .6s ease; }
+.btn-sheen:hover::after { transform: translateX(120%); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

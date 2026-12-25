@@ -2,24 +2,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 /**
- * Real-photography cinematic hero (replaces the geometry plate scene).
- * Licensed Pexels sample dishes crossfade with a slow Ken Burns drift;
- * gold-dust/steam particles and mouse parallax add depth; on scroll the
- * photograph pulls back and darkens as the philosophy panel rises over it.
+ * Premium cinematic hero.
+ *
+ * Centerpiece honesty note: there is no photorealistic GLB food model
+ * available (zero-key, and binaries cannot be pushed through the GitHub
+ * connector), and a geometry-built plate was rejected as fake-looking.
+ * So the centerpiece is a REAL plated-dish photograph presented
+ * dimensionally — arch mask, layered depth over a blurred cinematic
+ * background, realistic shadow, warm rim glow, subtle 3D tilt and steam.
+ * When a real optimized GLB dish model exists, replace the
+ * [data-hero-dish] block with a lazy-loaded R3F canvas in the same
+ * fixed-aspect arch frame; the entrance/scroll choreography stays.
  */
-const PHOTOS = [
-  { src: SAMPLE_IMAGES["salmon.jpg"], alt: "Sample photo of seared salmon with roasted peppers on a dark plate", position: "[object-position:36%_42%] md:[object-position:62%_42%]" },
-  { src: SAMPLE_IMAGES["hero-fallback.jpg"], alt: "Sample photo of sliced steak with vegetables and peppercorn sauce", position: "[object-position:70%_45%]" },
-  { src: SAMPLE_IMAGES["steak.jpg"], alt: "Sample photo of a roasted rack of lamb on dark slate", position: "[object-position:50%_45%]" },
-];
+const BG = SAMPLE_IMAGES["interior.jpg"];
+const DISH = SAMPLE_IMAGES["salmon.jpg"];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Lightweight canvas gold dust + steam wisps. Pauses offscreen/hidden. */
+/** Sparse gold dust. Pauses offscreen/hidden; none on reduced motion. */
 function DustCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -31,21 +36,17 @@ function DustCanvas() {
     let running = false;
     let w = 0;
     let h = 0;
-    type P = { x: number; y: number; r: number; speed: number; sway: number; phase: number; alpha: number; steam: boolean };
+    type P = { x: number; y: number; r: number; speed: number; sway: number; phase: number; alpha: number };
     let particles: P[] = [];
-    const spawn = (anywhere: boolean): P => {
-      const steam = Math.random() < 0.3;
-      return {
-        x: Math.random() * w,
-        y: anywhere ? Math.random() * h : h + 30,
-        r: steam ? 26 + Math.random() * 46 : 1 + Math.random() * 2.4,
-        speed: steam ? 0.16 + Math.random() * 0.22 : 0.25 + Math.random() * 0.55,
-        sway: 8 + Math.random() * 22,
-        phase: Math.random() * Math.PI * 2,
-        alpha: steam ? 0.05 + Math.random() * 0.05 : 0.25 + Math.random() * 0.5,
-        steam,
-      };
-    };
+    const spawn = (anywhere: boolean): P => ({
+      x: Math.random() * w,
+      y: anywhere ? Math.random() * h : h + 20,
+      r: 1 + Math.random() * 2.2,
+      speed: 0.2 + Math.random() * 0.45,
+      sway: 8 + Math.random() * 20,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.2 + Math.random() * 0.45,
+    });
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = el.clientWidth;
@@ -53,8 +54,7 @@ function DustCanvas() {
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = w < 768 ? 26 : 60;
-      particles = Array.from({ length: count }, () => spawn(true));
+      particles = Array.from({ length: w < 768 ? 12 : 34 }, () => spawn(true));
     };
     const tick = (t: number) => {
       if (!running) return;
@@ -62,24 +62,13 @@ function DustCanvas() {
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.y -= p.speed;
-        if (p.y < -80) particles[i] = spawn(false);
-        const x = p.x + Math.sin(t / 1600 + p.phase) * p.sway;
+        if (p.y < -30) particles[i] = spawn(false);
+        const x = p.x + Math.sin(t / 1700 + p.phase) * p.sway;
         const fade = Math.min(1, Math.max(0, p.y / (h * 0.25)));
-        const a = p.alpha * fade;
-        if (p.steam) {
-          const g = ctx.createRadialGradient(x, p.y, 0, x, p.y, p.r);
-          g.addColorStop(0, `rgba(247,244,237,${a})`);
-          g.addColorStop(1, "rgba(247,244,237,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.fillStyle = `rgba(214,178,110,${a})`;
-          ctx.beginPath();
-          ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = `rgba(214,178,110,${p.alpha * fade})`;
+        ctx.beginPath();
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
       }
       raf = requestAnimationFrame(tick);
     };
@@ -107,127 +96,192 @@ function DustCanvas() {
 
 export function Hero({ headline = "An Artful Expression of Taste.", subtext = "Discover a world where exceptional ingredients, thoughtful preparation, and memorable dining come together." }: { headline?: string; subtext?: string }) {
   const section = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  // Brief logo intro, once per session, never blocks interaction.
+  const [intro, setIntro] = useState<"playing" | "done">("playing");
 
-  // Crossfade real dish photography every 7s (paused offscreen / hidden tab).
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const apply = () => setReduced(mq.matches);
     apply();
     mq.addEventListener("change", apply);
-    if (mq.matches) return () => mq.removeEventListener("change", apply);
-    let visible = true;
-    const io = section.current
-      ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.05 })
-      : null;
-    if (section.current && io) io.observe(section.current);
-    const id = window.setInterval(() => {
-      if (visible && !document.hidden) setActive((i) => (i + 1) % PHOTOS.length);
-    }, 7000);
-    return () => { mq.removeEventListener("change", apply); io?.disconnect(); window.clearInterval(id); };
+    let timer = 0;
+    try {
+      if (mq.matches || sessionStorage.getItem("fp-hero-intro")) {
+        setIntro("done"); // eslint-disable-line react-hooks/set-state-in-effect -- session/reduced-motion check is client-only
+      } else {
+        sessionStorage.setItem("fp-hero-intro", "1");
+        timer = window.setTimeout(() => setIntro("done"), 1050);
+      }
+    } catch {
+      timer = window.setTimeout(() => setIntro("done"), 1050);
+    }
+    return () => { mq.removeEventListener("change", apply); window.clearTimeout(timer); };
   }, []);
 
-  // Scroll scrub + mouse parallax. One timeline: the photograph pulls back
-  // and darkens while the copy recedes — fully gone before the philosophy
-  // panel enters, so the headline never ghosts or doubles over the panel.
+  // Scroll scrub + desktop mouse depth. Copy fully fades before the
+  // philosophy panel arrives, so the headline never ghosts or doubles.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
-    const desktop = window.matchMedia("(min-width: 1024px)").matches;
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: 0.6 },
       });
-      tl.fromTo("[data-hero-media]", { scale: 1.16 }, { scale: 1, duration: 1 }, 0)
-        .fromTo("[data-hero-shade]", { opacity: 0.15 }, { opacity: 0.88, duration: 1 }, 0)
+      tl.fromTo("[data-hero-media]", { scale: 1.14 }, { scale: 1, duration: 1 }, 0)
+        .fromTo("[data-hero-shade]", { opacity: 0.12 }, { opacity: 0.9, duration: 1 }, 0)
+        .to("[data-hero-dish-scroll]", { y: 56, scale: 0.94, opacity: 0.25, duration: 0.8 }, 0.1)
         .to("[data-hero-copy]", { y: -64, opacity: 0, duration: 0.43 }, 0.22)
         .to("[data-hero-hint]", { opacity: 0, duration: 0.18 }, 0.02);
-      if (desktop) {
-        // Slight blur as it recedes (desktop only — costly on mobile GPUs).
-        tl.fromTo("[data-hero-media]", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(0.72) blur(5px)", duration: 1 }, 0);
-      }
     }, section);
 
-    // Depth: background and foreground glow drift opposite the cursor.
-    const fine = window.matchMedia("(pointer: fine)").matches;
+    const fine = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
     let onMove: ((e: MouseEvent) => void) | undefined;
-    if (fine && section.current) {
-      const mediaX = gsap.quickTo("[data-hero-parallax]", "x", { duration: 0.9, ease: "power3.out" });
-      const mediaY = gsap.quickTo("[data-hero-parallax]", "y", { duration: 0.9, ease: "power3.out" });
-      const glowX = gsap.quickTo("[data-hero-glow]", "x", { duration: 1.2, ease: "power3.out" });
-      const glowY = gsap.quickTo("[data-hero-glow]", "y", { duration: 1.2, ease: "power3.out" });
+    const el = section.current;
+    if (fine && el) {
+      const opts = { duration: 1, ease: "power3.out" } as const;
+      const bgX = gsap.quickTo("[data-hero-parallax]", "x", opts);
+      const bgY = gsap.quickTo("[data-hero-parallax]", "y", opts);
+      const dishX = gsap.quickTo("[data-hero-dish-tilt]", "x", opts);
+      const dishY = gsap.quickTo("[data-hero-dish-tilt]", "y", opts);
+      const rotY = gsap.quickTo("[data-hero-dish-tilt]", "rotationY", opts);
+      const rotX = gsap.quickTo("[data-hero-dish-tilt]", "rotationX", opts);
+      const glowX = gsap.quickTo("[data-hero-glow]", "x", { duration: 1.3, ease: "power3.out" });
+      const glowY = gsap.quickTo("[data-hero-glow]", "y", { duration: 1.3, ease: "power3.out" });
+      gsap.set("[data-hero-dish-tilt]", { transformPerspective: 1100 });
       onMove = (e: MouseEvent) => {
         const nx = e.clientX / window.innerWidth - 0.5;
         const ny = e.clientY / window.innerHeight - 0.5;
-        mediaX(nx * -16);
-        mediaY(ny * -12);
-        glowX(nx * 34);
-        glowY(ny * 24);
+        bgX(nx * -14); bgY(ny * -10);          // background drifts away
+        dishX(nx * 16); dishY(ny * 12);        // centerpiece answers
+        rotY(nx * 6); rotX(ny * -5);           // ±3° / ±2.5° tilt, restrained
+        glowX(nx * 36); glowY(ny * 26);        // light follows furthest
       };
-      section.current.addEventListener("mousemove", onMove);
+      el.addEventListener("mousemove", onMove);
     }
-    const el = section.current;
     return () => { if (el && onMove) el.removeEventListener("mousemove", onMove); ctx.revert(); };
   }, []);
 
+  const base = reduced ? 0 : intro === "playing" ? 0.5 : 0.05;
+  const words = headline.split(" ");
+
   return (
     <section ref={section} className="relative isolate h-[185svh] bg-charcoal text-ivory md:h-[210svh] motion-reduce:h-[100svh]">
+      {/* Brief logo intro — decorative, pointer-events-none, ≤1.2s. */}
+      <AnimatePresence>
+        {intro === "playing" && !reduced && (
+          <motion.div
+            aria-hidden="true"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-charcoal"
+          >
+            <motion.p
+              initial={{ opacity: 0, scale: 0.94, letterSpacing: "0.08em" }}
+              animate={{ opacity: 1, scale: 1, letterSpacing: "0.02em" }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="display text-4xl text-ivory md:text-5xl"
+            >
+              Food <span className="text-gold">Park</span>
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <div className="sticky top-0 h-[100svh] overflow-hidden [backface-visibility:hidden]">
-        {/* Real dish photography, crossfading with a slow Ken Burns drift. */}
+        {/* Cinematic background: restaurant interior, blurred + darkened so
+            the dish centerpiece stays the focal point. Mask reveal in. */}
         <div data-hero-media className="absolute -inset-6 will-change-transform">
           <div data-hero-parallax className="absolute inset-0 will-change-transform">
-            {PHOTOS.map((photo, i) => (
-              <div
-                key={photo.src}
-                aria-hidden={i !== active}
-                className={`absolute inset-0 transition-opacity duration-[2200ms] ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
-              >
-                <div className={`absolute inset-0 ${reduced ? "" : i % 2 ? "hero-kenburns-b" : "hero-kenburns-a"}`}>
-                  <Image
-                    src={photo.src}
-                    alt={i === 0 ? photo.alt : ""}
-                    fill
-                    priority={i === 0}
-                    sizes="100vw"
-                    className={`object-cover ${photo.position}`}
-                  />
-                </div>
+            <motion.div
+              initial={reduced ? false : { clipPath: "inset(14% 10% 14% 10% round 999px)" }}
+              animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)" }}
+              transition={{ duration: 1.5, delay: base, ease: EASE }}
+              className="absolute inset-0"
+            >
+              <div className={`absolute inset-0 ${reduced ? "" : "hero-kenburns-a"}`}>
+                <Image src={BG} alt="" fill priority sizes="100vw" className="scale-110 object-cover opacity-55 blur-[6px] [object-position:50%_42%]" />
               </div>
-            ))}
+            </motion.div>
           </div>
         </div>
 
-        {/* Editorial contrast: dark left/bottom for copy, top for the nav. */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(25,26,24,.82),rgba(25,26,24,.38)_52%,rgba(25,26,24,.08)_78%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(25,26,24,.88),transparent_46%),linear-gradient(to_bottom,rgba(25,26,24,.55),transparent_24%)]" />
-        <div data-hero-glow className="pointer-events-none absolute -right-32 top-1/4 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,rgba(182,154,101,.32),transparent_65%)] blur-2xl will-change-transform" />
-        <div data-hero-shade className="pointer-events-none absolute inset-0 bg-charcoal opacity-15" />
+        {/* Editorial contrast + warm cinematic light. */}
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(25,26,24,.88),rgba(25,26,24,.5)_52%,rgba(25,26,24,.18)_80%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(25,26,24,.92),transparent_48%),linear-gradient(to_bottom,rgba(25,26,24,.6),transparent_24%)]" />
+        <div data-hero-glow className="pointer-events-none absolute right-[4%] top-[16%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(182,154,101,.34),transparent_65%)] blur-2xl will-change-transform" />
+        <div data-hero-shade className="pointer-events-none absolute inset-0 bg-charcoal opacity-[0.12]" />
         {!reduced && <DustCanvas />}
 
-        <div data-hero-copy className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-24 will-change-transform [backface-visibility:hidden] [text-shadow:0_1px_18px_rgba(25,26,24,.55)] md:justify-center md:px-10 md:pb-16">
-          <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} className="text-[11px] uppercase tracking-[.35em] text-gold sm:text-xs">Food Park · Bangladesh</motion.p>
-          <motion.h1 initial={{ opacity: 0, y: 34 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.15 }} className="display mt-5 max-w-3xl text-[3.35rem] leading-[0.98] sm:text-7xl lg:text-8xl">
-            {headline}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.35 }} className="mt-6 max-w-md leading-7 text-ivory/80 md:leading-8">
-            {subtext}
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.5 }} className="mt-8 flex flex-wrap gap-3 md:mt-10 md:gap-4">
-            <Link href="/menu" className="btn btn-gold">Explore Our Menu</Link>
-            <Link href="/reservations" className="btn btn-outline">Reserve Your Table</Link>
-          </motion.div>
+        <div className="relative z-10 mx-auto grid h-full max-w-7xl grid-rows-[1fr_auto] px-5 pb-12 pt-20 lg:pt-24 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-1 lg:items-center lg:pb-10">
+          {/* Copy — left on desktop, top on mobile. Never behind the dish. */}
+          <div data-hero-copy className="flex flex-col justify-start will-change-transform [backface-visibility:hidden] [text-shadow:0_1px_18px_rgba(25,26,24,.6)] lg:justify-center">
+            <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: base + 0.1, ease: EASE }} className="text-[11px] uppercase tracking-[.35em] text-gold sm:text-xs">
+              Food Park · Bangladesh
+            </motion.p>
+            <h1 aria-label={headline} className="display mt-4 max-w-2xl text-[2.9rem] leading-[0.98] sm:text-6xl lg:mt-6 lg:text-[5.4rem]">
+              {words.map((word, i) => (
+                <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                  <motion.span
+                    initial={reduced ? false : { y: "112%", rotate: 2 }}
+                    animate={{ y: 0, rotate: 0 }}
+                    transition={{ duration: 0.95, delay: base + 0.18 + i * 0.09, ease: EASE }}
+                    className="inline-block will-change-transform"
+                  >
+                    {word}{i < words.length - 1 ? "\u00A0" : ""}
+                  </motion.span>
+                </span>
+              ))}
+            </h1>
+            <motion.p initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: base + 0.62, ease: EASE }} className="mt-5 max-w-md leading-7 text-ivory/80 lg:mt-7 lg:leading-8">
+              {subtext}
+            </motion.p>
+            <motion.div initial={{ opacity: 0, scale: 0.96, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.85, delay: base + 0.78, ease: EASE }} className="mt-7 flex flex-wrap gap-3 lg:mt-10 lg:gap-4">
+              <Link href="/menu" className="btn btn-gold">Explore Our Menu</Link>
+              <Link href="/reservations" className="btn btn-outline">Reserve Your Table</Link>
+            </motion.div>
+          </div>
+
+          {/* Dish centerpiece — real photograph, dimensional presentation.
+              Fixed aspect ratio: no layout shift. */}
+          <div data-hero-dish-scroll className="relative mx-auto mt-6 w-[min(52vw,230px)] will-change-transform sm:w-[min(64vw,320px)] lg:mt-0 lg:w-[min(32vw,430px)]">
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 44, clipPath: "inset(18% 8% 0% 8% round 999px 999px 24px 24px)" }}
+              animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 999px 999px 24px 24px)" }}
+              transition={{ duration: 1.35, delay: base + 0.3, ease: EASE }}
+              className="relative"
+            >
+              <div className={`relative ${reduced ? "" : "hero-dish-sway"}`}>
+                {/* Gold arch outline, offset behind — editorial frame + depth. */}
+                <div aria-hidden="true" className="absolute -inset-2 translate-x-2.5 translate-y-2.5 rounded-t-full rounded-b-[28px] border border-gold/45" />
+                <div data-hero-dish data-hero-dish-tilt className="relative aspect-[3/4] max-h-[32svh] sm:max-h-[42svh] w-full overflow-hidden rounded-t-full rounded-b-[24px] shadow-[0_50px_90px_-18px_rgba(0,0,0,.85),0_18px_36px_rgba(0,0,0,.55)] ring-1 ring-ivory/15 will-change-transform lg:max-h-[74svh]">
+                  <Image
+                    src={DISH}
+                    alt="Sample photo of seared salmon with roasted peppers, the signature dish"
+                    fill
+                    priority
+                    sizes="(min-width:1024px) 34vw, 74vw"
+                    className="object-cover [object-position:38%_40%]"
+                  />
+                  {/* Warm rim light + vignette so it sits in the scene. */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(247,244,237,.16),transparent_38%),radial-gradient(ellipse_at_center,transparent_52%,rgba(25,26,24,.42)_100%)]" />
+                </div>
+              </div>
+              {/* Steam wisps rising off the dish. */}
+              {!reduced && (
+                <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/2 flex -translate-x-1/2 gap-7">
+                  {[0, 1, 2].map((i) => (
+                    <span key={i} className="hero-steam block h-16 w-5 rounded-full bg-ivory/25 blur-md" style={{ animationDelay: `${i * 1.4}s` }} />
+                  ))}
+                </div>
+              )}
+            </motion.div>
+          </div>
         </div>
 
-        <p data-hero-hint className="absolute bottom-7 left-5 z-10 text-[11px] uppercase tracking-[.3em] text-ivory/60 md:left-10">Scroll to enter</p>
-        <p className="absolute bottom-7 right-5 z-10 text-[11px] text-ivory/45 md:right-10">Sample photography</p>
-        {/* Crossfade progress dots */}
-        <div aria-hidden="true" className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 gap-2 md:flex">
-          {PHOTOS.map((photo, i) => (
-            <span key={photo.src} className={`h-px transition-all duration-700 ${i === active ? "w-8 bg-gold" : "w-4 bg-ivory/35"}`} />
-          ))}
-        </div>
+        <p data-hero-hint className="absolute bottom-6 left-5 z-10 hidden sm:block text-[11px] uppercase tracking-[.3em] text-ivory/60 md:left-10">Scroll to enter</p>
+        <p className="absolute bottom-5 left-5 z-10 text-[11px] text-ivory/45 md:left-auto md:right-10">Sample photography</p>
       </div>
     </section>
   );
