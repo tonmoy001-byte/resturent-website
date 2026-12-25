@@ -28,6 +28,17 @@ body { background: var(--color-ivory); color: var(--color-charcoal); font-family
 .navlink { position: relative; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
 .navlink::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 1px; width: 100%; background: var(--color-gold); transform: scaleX(0); transform-origin: right; transition: transform .4s ease; }
 .navlink:hover::after { transform: scaleX(1); transform-origin: left; }
+/* Hero real-photography Ken Burns drift (slow, continuous, opposite pans). */
+@keyframes hero-kenburns-a {
+  from { transform: scale(1.06) translate(0.8%, 0.6%); }
+  to { transform: scale(1.17) translate(-1.2%, -1%); }
+}
+@keyframes hero-kenburns-b {
+  from { transform: scale(1.17) translate(-1%, 0.8%); }
+  to { transform: scale(1.06) translate(1%, -0.6%); }
+}
+.hero-kenburns-a { animation: hero-kenburns-a 16s ease-in-out infinite alternate; will-change: transform; }
+.hero-kenburns-b { animation: hero-kenburns-b 16s ease-in-out infinite alternate; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
