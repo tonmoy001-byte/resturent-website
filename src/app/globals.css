@@ -7,14 +7,17 @@
   --color-charcoal: #191a18;
   --color-olive: #303d2f;
   --color-gold: #b69a65;
-  --color-warm-grey: #858078;
+  --color-gold-deep: #7a5f33; /* gold for small text on light: 5.44:1 ivory, 4.86:1 cream */
+  --color-gold-bright: #c8ab77; /* gold for small text on olive/charcoal: 5.21:1 / 7.94:1 */
+  --color-warm-grey: #68625a; /* darkened for AA small text: 5.49:1 ivory, 4.90:1 cream (was 3.57/3.18) */
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
 }
 html, body { overflow-x: clip; }
 body { background: var(--color-ivory); color: var(--color-charcoal); font-family: var(--font-body); }
 ::selection { background: var(--color-gold); color: var(--color-charcoal); }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-gold-deep); outline-offset: 3px; }
+.surface-dark :focus-visible { outline-color: var(--color-gold-bright); }
 .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; overflow-wrap: break-word; min-width: 0; }
 .rule { height: 1px; background: color-mix(in srgb, var(--color-gold) 55%, transparent); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .9rem 1.9rem; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .35s ease; }

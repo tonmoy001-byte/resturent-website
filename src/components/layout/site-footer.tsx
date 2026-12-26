@@ -6,7 +6,7 @@ export function SiteFooter() {
   const pathname = usePathname();
   if (pathname.startsWith("/admin")) return null;
   return (
-    <footer className="bg-charcoal text-ivory">
+    <footer className="surface-dark bg-charcoal text-ivory">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-4 md:px-10">
         <div className="md:col-span-2">
           <p className="display text-4xl">Food <span className="text-gold">Park</span></p>

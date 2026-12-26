@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!item) return { title: "Dish not found" };
   return {
     title: item.name,
+    alternates: { canonical: `/menu/${slug}` },
     description: item.shortDescription ?? item.description ?? undefined,
     openGraph: { title: `${item.name} · Food Park`, description: item.shortDescription ?? undefined, images: item.images[0] ? [item.images[0].url] : undefined },
   };
@@ -50,7 +51,7 @@ export default async function DishPage({ params }: { params: Promise<{ slug: str
             </span>
           </div>
           <div className="lg:col-span-6 lg:pt-6">
-            <p className="text-xs uppercase tracking-[.3em] text-gold">{item.categoryName}</p>
+            <p className="text-xs uppercase tracking-[.3em] text-gold-deep">{item.categoryName}</p>
             <h1 className="display mt-4 text-5xl leading-[1.02] md:text-7xl">{item.name}</h1>
             <p className="mt-5 text-xl text-olive">{formatBDT(item.price)}{item.isSample && <span className="text-sm text-charcoal/50"> sample price</span>}</p>
             <p className="mt-6 max-w-xl leading-8 text-charcoal/70">{item.description}</p>
@@ -67,7 +68,7 @@ export default async function DishPage({ params }: { params: Promise<{ slug: str
 
         {related.length > 0 && (
           <section className="mt-28">
-            <p className="text-xs uppercase tracking-[.35em] text-gold">Continue the chapter</p>
+            <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Continue the chapter</p>
             <h2 className="display mt-4 text-4xl md:text-5xl">Related dishes</h2>
             <div className="mt-10 grid gap-10 sm:grid-cols-3">
               {related.map((r, i) => (

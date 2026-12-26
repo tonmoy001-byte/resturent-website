@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "Our Story",
   description: "The Food Park story — philosophy, culinary approach, ingredients, hospitality and atmosphere. Fine dining in Bangladesh.",
   openGraph: { title: "Our Story · Food Park", description: "More than dining. An experience.", images: [SAMPLE_IMAGES["interior.jpg"]] },
@@ -44,7 +45,7 @@ export default function AboutPage() {
   return (
     <div className="pt-20">
       <header className="mx-auto max-w-7xl px-5 pb-6 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Bangladesh</p>
         <h1 className="display mt-5 max-w-3xl text-6xl leading-none md:text-8xl">Our Story</h1>
         <p className="mt-6 max-w-xl leading-8 text-charcoal/70">
           An artful expression of taste, in the making. The words below are
@@ -72,7 +73,7 @@ export default function AboutPage() {
               </figure>
             </Reveal>
             <Reveal delay={0.1} className={i % 2 === 1 ? "lg:order-1" : ""}>
-              <p className="text-xs uppercase tracking-[.35em] text-gold">{s.eyebrow}</p>
+              <p className="text-xs uppercase tracking-[.35em] text-gold-deep">{s.eyebrow}</p>
               <h2 id={`${s.id}-title`} className="display mt-4 text-4xl leading-tight md:text-5xl">{s.title}</h2>
               <div className="rule my-7 w-20" />
               <p className="max-w-lg leading-8 text-charcoal/70">{s.body}</p>
@@ -83,7 +84,7 @@ export default function AboutPage() {
 
       <section className="bg-charcoal text-ivory">
         <div className="mx-auto max-w-7xl px-5 py-20 text-center md:px-10">
-          <p className="text-xs uppercase tracking-[.35em] text-gold">Begin</p>
+          <p className="text-xs uppercase tracking-[.35em] text-gold-bright">Begin</p>
           <h2 className="display mx-auto mt-5 max-w-2xl text-5xl leading-tight md:text-6xl">
             Taste the story for yourself.
           </h2>

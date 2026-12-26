@@ -36,7 +36,7 @@ export default async function AdminReviewsPage({
               <li key={r.id} className="px-5 py-4 text-sm">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-medium">{r.authorName}</span>
-                  <span aria-label={`${r.rating} of 5 stars`} className="text-gold">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
+                  <span aria-label={`${r.rating} of 5 stars`} className="text-gold-deep">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</span>
                   {badge(r.isApproved ? "Approved" : "Pending", r.isApproved ? "olive" : "gold")}
                   {r.dish && <span className="text-charcoal/50">on {r.dish}</span>}
                   <span className="ml-auto text-xs text-charcoal/45">{dhakaFmt(r.createdAt)}</span>

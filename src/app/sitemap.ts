@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+import { getMenuCatalog } from "@/lib/menu/repository";
 
 // Public pages only — admin, cart, checkout, orders and API routes stay out.
-// Set NEXT_PUBLIC_SITE_URL to the real domain when one is connected.
-const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://resturent-website-zeta.vercel.app";
-
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Array<[string, number]> = [
     ["/", 1],
     ["/menu", 0.9],
@@ -13,8 +12,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/gallery", 0.7],
     ["/contact", 0.6],
   ];
-  return pages.map(([path, priority]) => ({
-    url: `${base}${path}`,
+  const catalog = await getMenuCatalog();
+  const dishes: Array<[string, number]> = catalog.items.map((i) => [`/menu/${i.slug}`, 0.8]);
+  return [...pages, ...dishes].map(([path, priority]) => ({
+    url: `${SITE_URL}${path}`,
     changeFrequency: path === "/" || path === "/menu" ? "weekly" : "monthly",
     priority,
   }));

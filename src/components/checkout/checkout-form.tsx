@@ -105,7 +105,7 @@ export function CheckoutForm({ fixture = false, fixtureLines }: { fixture?: bool
   if (lines.length === 0)
     return (
       <div className="pt-20"><section className="mx-auto max-w-3xl px-5 pb-28 pt-14 text-center md:pt-20">
-        <ShoppingBag className="mx-auto mb-5 text-gold" size={40} strokeWidth={1.1} />
+        <ShoppingBag className="mx-auto mb-5 text-gold-deep" size={40} strokeWidth={1.1} />
         <h1 className="display text-5xl">Your cart is empty.</h1>
         <p className="mx-auto mt-4 max-w-sm text-sm leading-7 text-charcoal/60">Add a dish from the menu before checking out.</p>
         <Link href="/menu" className="btn btn-dark mt-8">Explore the menu</Link>
@@ -124,7 +124,7 @@ export function CheckoutForm({ fixture = false, fixtureLines }: { fixture?: bool
   return (
     <div className="pt-20">
       <section className="mx-auto max-w-6xl px-5 pb-36 pt-14 md:px-10 md:pb-28 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park</p>
         <h1 className="display mt-5 text-6xl leading-none md:text-7xl">Checkout</h1>
         {fixture && <p className="mt-4 border border-gold/60 bg-cream/70 px-4 py-3 text-sm">Preview fixture with sample items — not a real order.</p>}
 
@@ -213,7 +213,7 @@ export function CheckoutForm({ fixture = false, fixtureLines }: { fixture?: bool
                   <li key={l.key} className="flex justify-between gap-3 text-sm">
                     <span>
                       <span className="font-medium">{l.quantity} × {l.name}</span>
-                      {l.isSample && <span className="ml-2 text-[10px] uppercase tracking-[.16em] text-gold">Sample</span>}
+                      {l.isSample && <span className="ml-2 text-[10px] uppercase tracking-[.16em] text-gold-deep">Sample</span>}
                       <span className="block text-xs text-charcoal/55">{[l.variantName, ...l.addOnNames].filter(Boolean).join(" · ") || "As served"}</span>
                     </span>
                     <span>{formatBDT(l.unitPriceEstimate * l.quantity)}</span>
@@ -232,7 +232,7 @@ export function CheckoutForm({ fixture = false, fixtureLines }: { fixture?: bool
                 Totals are confirmed on the server. If ordering is not connected yet,
                 we will tell you plainly — no fake confirmation.
               </p>
-              <Link href="/cart" className="mt-4 block text-center text-sm uppercase tracking-[.16em] text-olive hover:text-gold">Back to cart</Link>
+              <Link href="/cart" className="mt-4 block text-center text-sm uppercase tracking-[.16em] text-olive hover:text-gold-deep-deep">Back to cart</Link>
             </div>
           </aside>
 

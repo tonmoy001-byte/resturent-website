@@ -41,9 +41,9 @@ export function ReservationView({ initial, token, phone }: {
     <div className="pt-20">
       <section className="mx-auto max-w-2xl px-5 pb-28 pt-14 md:pt-20">
         {confirmed && <CheckCircle2 className="text-olive" size={44} strokeWidth={1.1} />}
-        {pending && <Hourglass className="text-gold" size={44} strokeWidth={1.1} />}
+        {pending && <Hourglass className="text-gold-deep" size={44} strokeWidth={1.1} />}
         {cancelled && <XCircle className="text-charcoal/50" size={44} strokeWidth={1.1} />}
-        <p className="mt-6 text-xs uppercase tracking-[.35em] text-gold">
+        <p className="mt-6 text-xs uppercase tracking-[.35em] text-gold-deep">
           Reservation {reservation.reference}
         </p>
         <h1 className="display mt-4 text-5xl leading-tight md:text-6xl">
@@ -59,11 +59,11 @@ export function ReservationView({ initial, token, phone }: {
           </p>
         )}
         <dl className="mt-10 space-y-5 border border-charcoal/15 bg-cream/60 p-7 text-sm">
-          <div className="flex gap-3"><CalendarDays size={17} className="text-gold" />
+          <div className="flex gap-3"><CalendarDays size={17} className="text-gold-deep" />
             <div><dt className="text-charcoal/55">Date</dt><dd className="font-medium">{prettyDate(reservation.date)}</dd></div></div>
-          <div className="flex gap-3"><Clock size={17} className="text-gold" />
+          <div className="flex gap-3"><Clock size={17} className="text-gold-deep" />
             <div><dt className="text-charcoal/55">Time</dt><dd className="font-medium">{formatTimeLabel(reservation.time)} (Asia/Dhaka)</dd></div></div>
-          <div className="flex gap-3"><Users size={17} className="text-gold" />
+          <div className="flex gap-3"><Users size={17} className="text-gold-deep" />
             <div><dt className="text-charcoal/55">Guests</dt><dd className="font-medium">{reservation.guests}</dd></div></div>
           <div><dt className="text-charcoal/55">Name</dt><dd className="font-medium">{reservation.customerName}</dd></div>
           <div><dt className="text-charcoal/55">Status</dt><dd className="font-medium">{RESERVATION_STATUS_LABELS[reservation.status]}</dd></div>

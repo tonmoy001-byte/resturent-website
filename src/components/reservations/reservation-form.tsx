@@ -165,8 +165,8 @@ export function ReservationForm({ advanceDays, maxGuests, isSample }: {
             {!loadingSlots && day && !day.closed && (
               <>
                 <p className="mb-4 flex items-center gap-2 text-sm text-charcoal/65">
-                  <Clock size={15} className="text-gold" /> Available seatings — {prettyDate(date)}
-                  {isSample && <span className="text-xs uppercase tracking-[.15em] text-gold">Sample hours</span>}
+                  <Clock size={15} className="text-gold-deep" /> Available seatings — {prettyDate(date)}
+                  {isSample && <span className="text-xs uppercase tracking-[.15em] text-gold-deep">Sample hours</span>}
                 </p>
                 {day.slots.every((s) => !s.available) ? (
                   <p className="border border-gold/50 bg-cream px-5 py-4 text-sm">
@@ -222,14 +222,14 @@ export function ReservationForm({ advanceDays, maxGuests, isSample }: {
       </div>
 
       <aside className="h-fit border border-charcoal/15 bg-cream/60 p-7 lg:sticky lg:top-28">
-        <p className="text-xs uppercase tracking-[.3em] text-gold">Your request</p>
+        <p className="text-xs uppercase tracking-[.3em] text-gold-deep">Your request</p>
         <dl className="mt-6 space-y-4 text-sm">
-          <div className="flex items-start gap-3"><CalendarDays size={17} className="mt-0.5 text-gold" />
+          <div className="flex items-start gap-3"><CalendarDays size={17} className="mt-0.5 text-gold-deep" />
             <div><dt className="text-charcoal/55">Date</dt><dd className="mt-0.5 font-medium">{prettyDate(date)}</dd></div></div>
-          <div className="flex items-start gap-3"><Clock size={17} className="mt-0.5 text-gold" />
+          <div className="flex items-start gap-3"><Clock size={17} className="mt-0.5 text-gold-deep" />
             <div><dt className="text-charcoal/55">Time</dt>
               <dd className="mt-0.5 font-medium">{selectedSlot ? `${selectedSlot.label} (Asia/Dhaka)` : "Choose a time"}</dd></div></div>
-          <div className="flex items-start gap-3"><Users size={17} className="mt-0.5 text-gold" />
+          <div className="flex items-start gap-3"><Users size={17} className="mt-0.5 text-gold-deep" />
             <div><dt className="text-charcoal/55">Guests</dt><dd className="mt-0.5 font-medium">{guests}</dd></div></div>
         </dl>
         <p className="mt-6 border-t border-charcoal/10 pt-5 text-sm leading-6 text-charcoal/65">

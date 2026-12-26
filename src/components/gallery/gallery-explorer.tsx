@@ -1,7 +1,8 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useDialog } from "@/components/ui/use-dialog";
 import { GALLERY_CATEGORIES } from "@/lib/gallery/sample";
 import type { GalleryCategory, GalleryItem } from "@/lib/gallery/sample";
 
@@ -10,7 +11,6 @@ const ASPECTS = ["aspect-[3/4]", "aspect-[4/3]", "aspect-square", "aspect-[3/4]"
 export function GalleryExplorer({ items }: { items: GalleryItem[] }) {
   const [filter, setFilter] = useState<GalleryCategory | "ALL">("ALL");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const visible = filter === "ALL" ? items : items.filter((i) => i.category === filter);
 
   const close = useCallback(() => setOpenIndex(null), []);
@@ -19,21 +19,16 @@ export function GalleryExplorer({ items }: { items: GalleryItem[] }) {
       : (idx + dir + visible.length) % visible.length);
   }, [visible.length]);
 
+  const dialogRef = useDialog<HTMLDivElement>(openIndex !== null, close);
   useEffect(() => {
     if (openIndex === null) return;
-    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
     };
     document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [openIndex, close, step]);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openIndex, step]);
 
   const current = openIndex !== null ? visible[openIndex] : null;
   return (
@@ -79,10 +74,10 @@ export function GalleryExplorer({ items }: { items: GalleryItem[] }) {
       )}
 
       {current && (
-        <div role="dialog" aria-modal="true" aria-label={current.caption || current.alt}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/95 p-5"
+        <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={current.caption || current.alt}
+          className="surface-dark fixed inset-0 z-50 flex items-center justify-center bg-charcoal/95 p-5"
           onClick={close}>
-          <button ref={closeRef} type="button" onClick={close} aria-label="Close"
+          <button type="button" onClick={close} aria-label="Close"
             className="absolute right-5 top-5 text-ivory hover:text-gold"><X size={28} /></button>
           <button type="button" aria-label="Previous photo"
             onClick={(e) => { e.stopPropagation(); step(-1); }}

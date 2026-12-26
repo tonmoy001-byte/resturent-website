@@ -20,12 +20,12 @@ export function CartPage({ fixture = false, fixtureLines }: { fixture?: boolean;
   return (
     <div className="pt-20">
       <section className="mx-auto max-w-5xl px-5 pb-28 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park</p>
         <h1 className="display mt-5 text-6xl leading-none md:text-7xl">Your Cart</h1>
         {fixture && <p className="mt-4 border border-gold/60 bg-cream/70 px-4 py-3 text-sm">Preview fixture with sample items — not a real order.</p>}
         {lines.length === 0 ? (
           <div className="py-24 text-center">
-            <ShoppingBag className="mx-auto mb-5 text-gold" size={40} strokeWidth={1.1} />
+            <ShoppingBag className="mx-auto mb-5 text-gold-deep" size={40} strokeWidth={1.1} />
             <p className="display text-3xl">Nothing here yet.</p>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-charcoal/60">Browse the menu and add a dish or two.</p>
             <Link href="/menu" className="btn btn-dark mt-8">Explore the menu</Link>
@@ -40,7 +40,7 @@ export function CartPage({ fixture = false, fixtureLines }: { fixture?: boolean;
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex justify-between gap-3">
-                      <h2 className="display text-2xl leading-tight">{l.name}{l.isSample && <span className="ml-2 align-middle text-[10px] uppercase tracking-[.16em] text-gold">Sample</span>}</h2>
+                      <h2 className="display text-2xl leading-tight">{l.name}{l.isSample && <span className="ml-2 align-middle text-[10px] uppercase tracking-[.16em] text-gold-deep">Sample</span>}</h2>
                       <p>{formatBDT(l.unitPriceEstimate * l.quantity)}</p>
                     </div>
                     <p className="mt-1 text-xs text-charcoal/55">{[l.variantName, ...l.addOnNames].filter(Boolean).join(" · ") || "As served"} · {formatBDT(l.unitPriceEstimate)} each</p>
@@ -95,8 +95,8 @@ export function CartPage({ fixture = false, fixtureLines }: { fixture?: boolean;
                   : <button disabled className="btn btn-dark mt-6 w-full cursor-not-allowed opacity-45" aria-disabled="true">
                       {checking ? "Confirming totals…" : "Proceed to checkout"}
                     </button>}
-                <Link href="/menu" className="mt-4 block text-center text-sm uppercase tracking-[.16em] text-olive hover:text-gold">Continue browsing</Link>
-                <Link href="/orders/track" className="mt-3 block text-center text-sm uppercase tracking-[.16em] text-charcoal/55 hover:text-gold">Track an order</Link>
+                <Link href="/menu" className="mt-4 block text-center text-sm uppercase tracking-[.16em] text-olive hover:text-gold-deep-deep">Continue browsing</Link>
+                <Link href="/orders/track" className="mt-3 block text-center text-sm uppercase tracking-[.16em] text-charcoal/55 hover:text-gold-deep-deep">Track an order</Link>
               </div>
             </div>
           </>

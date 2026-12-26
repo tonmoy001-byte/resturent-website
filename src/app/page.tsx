@@ -36,11 +36,11 @@ export default async function HomePage() {
           <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-36">
             <div className="grid items-start gap-14 lg:grid-cols-12">
               <div data-philosophy-copy className="lg:col-span-5 lg:pt-16">
-                <p className="text-xs uppercase tracking-[.35em] text-gold">01 · Our philosophy</p>
+                <p className="text-xs uppercase tracking-[.35em] text-gold-deep">01 · Our philosophy</p>
                 <h2 className="display mt-6 text-5xl leading-[1.02] md:text-6xl">More Than Dining.<br />An Experience.</h2>
                 <div className="rule my-8 w-24" />
                 <p className="max-w-md leading-8 text-charcoal/70">Placeholder brand copy, editable from the admin dashboard: seasonal ingredients, patient preparation, and hospitality that lets the food speak first.</p>
-                <Link href="/about" className="mt-8 inline-flex items-center gap-2 text-sm uppercase tracking-[.18em] text-olive hover:text-gold">Our story <ArrowRight size={16} /></Link>
+                <Link href="/about" className="mt-8 inline-flex items-center gap-2 text-sm uppercase tracking-[.18em] text-olive hover:text-gold-deep">Our story <ArrowRight size={16} /></Link>
               </div>
               <div data-philosophy-images className="relative lg:col-span-7">
                 <div data-philosophy-main className="relative aspect-[4/3] overflow-hidden">
@@ -61,7 +61,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-5 md:px-10">
           <div data-signature-head className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-xs uppercase tracking-[.35em] text-gold">02 · From the kitchen</p>
+              <p className="text-xs uppercase tracking-[.35em] text-gold-deep">02 · From the kitchen</p>
               <h2 className="display mt-5 text-5xl md:text-6xl">Signature Dishes</h2>
             </div>
             <p className="max-w-xs text-sm leading-7 text-charcoal/60">{catalog.source === "sample" ? "Sample selection — dishes and prices are labelled samples until the real menu is published." : "Featured dishes from the live menu."}</p>
@@ -73,18 +73,18 @@ export default async function HomePage() {
                   {dish.images[0] && <Image src={dish.images[0].url} alt={dish.images[0].alt ?? dish.name} fill className="object-cover transition-transform duration-700 group-hover:scale-105" sizes="(min-width:768px) 30vw, 100vw" />}
                   {dish.isSample && <span className="absolute left-4 top-4 bg-charcoal/80 px-3 py-1 text-[11px] uppercase tracking-[.2em] text-ivory">Sample</span>}
                 </Link>
-                <p className="mt-6 text-xs uppercase tracking-[.3em] text-gold">{dish.categoryName}</p>
+                <p className="mt-6 text-xs uppercase tracking-[.3em] text-gold-deep">{dish.categoryName}</p>
                 <h3 className="display mt-2 text-3xl"><Link href={`/menu/${dish.slug}`} className="hover:text-olive">{dish.name}</Link></h3>
                 <p className="mt-3 text-sm leading-7 text-charcoal/65">{dish.shortDescription}</p>
                 <p className="mt-4 text-sm text-olive">{formatBDT(dish.price)}{dish.isSample ? " sample price" : ""}</p>
-                <Link href={`/menu/${dish.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm uppercase tracking-[.18em] hover:text-gold">View dish <ArrowRight size={15} /></Link>
+                <Link href={`/menu/${dish.slug}`} className="mt-3 inline-flex items-center gap-2 text-sm uppercase tracking-[.18em] hover:text-gold-deep">View dish <ArrowRight size={15} /></Link>
               </article>
             ))}
           </div>
 
           {/* Menu chapters — part of the signature movement */}
           <div data-story-group className="mt-28 border-t border-charcoal/10 pt-16">
-            <p className="text-xs uppercase tracking-[.35em] text-gold">The menu</p>
+            <p className="text-xs uppercase tracking-[.35em] text-gold-deep">The menu</p>
             <h3 className="display mt-4 text-4xl md:text-5xl">A menu in chapters</h3>
             <div className="mt-10 grid gap-x-16 md:grid-cols-2">
               {menuCategories.map((cat) => (
@@ -100,7 +100,7 @@ export default async function HomePage() {
       </section>
 
       {/* 03 · Culinary Craft — chef dissolves into ingredients */}
-      <section data-story="craft" className="bg-olive text-ivory">
+      <section data-story="craft" className="surface-dark bg-olive text-ivory">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-2">
           <div data-craft-media className="relative min-h-[420px] overflow-hidden">
             <Image src={SAMPLE_IMAGES["chef.jpg"]} alt="Sample photo of a chef at work in the kitchen" fill className="object-cover" sizes="(min-width:1024px) 50vw, 100vw" />
@@ -110,7 +110,7 @@ export default async function HomePage() {
             <p className="absolute bottom-4 left-4 bg-charcoal/70 px-3 py-1 text-[11px] uppercase tracking-[.2em] text-ivory">Sample photography</p>
           </div>
           <div data-craft-copy className="flex flex-col justify-center px-5 py-20 md:px-14">
-            <p className="text-xs uppercase tracking-[.35em] text-gold">03 · The craft</p>
+            <p className="text-xs uppercase tracking-[.35em] text-gold-bright">03 · The craft</p>
             <h2 className="display mt-6 text-5xl leading-[1.05] md:text-6xl">Composed with<br />intention.</h2>
             <p className="mt-7 max-w-md leading-8 text-ivory/75">Placeholder culinary copy: ingredients chosen at their peak, techniques practised daily, plates finished by hand. Final chef and kitchen story to be supplied.</p>
             <div className="rule my-9 w-24" />
@@ -139,14 +139,14 @@ export default async function HomePage() {
       {/* Guest stories — only admin-approved reviews; honest empty state */}
       <section className="mx-auto max-w-5xl px-5 py-24 text-center">
         <div data-story-group>
-          <p className="text-xs uppercase tracking-[.35em] text-gold">Guest stories</p>
+          <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Guest stories</p>
           {reviews.length ? (
             <>
               <h2 className="display mt-5 text-4xl md:text-5xl">From our guests</h2>
               <div className="mt-12 grid gap-10 text-left md:grid-cols-3">
                 {reviews.map((r) => (
                   <figure key={r.id} className="border-t border-gold/40 pt-6">
-                    <p aria-label={`${r.rating} of 5 stars`} className="text-gold">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
+                    <p aria-label={`${r.rating} of 5 stars`} className="text-gold-deep">{"★".repeat(r.rating)}{"☆".repeat(5 - r.rating)}</p>
                     <blockquote className="mt-3 leading-7 text-charcoal/75">{r.body}</blockquote>
                     <figcaption className="mt-3 text-sm text-charcoal/55">— {r.authorName}</figcaption>
                   </figure>
@@ -163,7 +163,7 @@ export default async function HomePage() {
       </section>
 
       {/* 05 · Reservation — final frame */}
-      <section data-story="reservation" className="relative overflow-hidden text-ivory">
+      <section data-story="reservation" className="surface-dark relative overflow-hidden text-ivory">
         <div data-reservation-media className="absolute inset-0">
           <Image src={SAMPLE_IMAGES["table.jpg"]} alt="" fill className="object-cover" sizes="100vw" />
         </div>

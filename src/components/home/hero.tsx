@@ -170,7 +170,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
         .to("[data-hero-dish-scroll]", { scale: desktop ? 6.2 : 4.6, duration: 0.4, ease: "power2.in" }, 0.35)
         .to("[data-hero-dish-photo]", { scale: 1.02, duration: 0.4 }, 0.35)
         .to("[data-hero-media]", { scale: 1.55, duration: 0.4 }, 0.35)
-        .to("[data-hero-shade]", { opacity: 0.94, duration: 0.4 }, 0.35)
+        .to("[data-hero-shade]", { opacity: 0.97, duration: 0.4 }, 0.35)
         .to("[data-hero-dust]", { scale: 1.9, autoAlpha: 0, duration: 0.38 }, 0.35)
         .to("[data-hero-steam]", { autoAlpha: 0, duration: 0.25 }, 0.4)
         .fromTo("[data-hero-bloom]", { opacity: 0 }, { opacity: 0.6, duration: 0.16, ease: "power1.in" }, 0.58)
@@ -180,11 +180,9 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
         .to("[data-hero-dish-scroll]", { scale: desktop ? 7.6 : 5.6, autoAlpha: 0, duration: 0.2 }, 0.75)
         .to("[data-hero-bg]", { autoAlpha: 0, duration: 0.22 }, 0.76)
         .set("[data-hero-sticky]", { pointerEvents: "none" }, 0.98);
-      if (desktop) {
-        gsap.fromTo("[data-hero-media]", { filter: "brightness(1)" },
-          { filter: "brightness(0.5)", ease: "none",
-            scrollTrigger: { trigger: section.current, start: "top top", end: "bottom bottom", scrub: 0.6 } });
-      }
+      // No brightness-filter scrub: the shade overlay already darkens the
+      // background, and a full-viewport filter repaint per scroll frame
+      // was the hero's most expensive paint (audit 2026-12-26 §3.4).
     }, section);
 
     const fine = window.matchMedia("(pointer: fine) and (min-width: 1024px)").matches;
@@ -229,7 +227,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
   const words = headline.split(" ");
 
   return (
-    <section ref={section} className="relative isolate z-30 h-[230svh] text-ivory lg:h-[270svh] motion-reduce:h-[100svh]">
+    <section ref={section} className="surface-dark relative isolate z-30 h-[230svh] text-ivory lg:h-[270svh] motion-reduce:h-[100svh]">
       {/* Brief logo intro — decorative, pointer-events-none, ≤1.2s. */}
       <AnimatePresence>
         {intro === "playing" && !reduced && (
@@ -257,8 +255,8 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
         <div data-hero-bg className="absolute inset-0 bg-charcoal will-change-[opacity]">
         {/* Cinematic background: restaurant interior, blurred + darkened so
             the dish centerpiece stays the focal point. Mask reveal in. */}
-        <div data-hero-media className="absolute -inset-6 will-change-transform">
-          <div data-hero-parallax className="absolute inset-0 will-change-transform">
+        <div data-hero-media className="absolute -inset-6">
+          <div data-hero-parallax className="absolute inset-0">
             <motion.div
               initial={reduced ? false : { clipPath: "inset(14% 10% 14% 10% round 999px)" }}
               animate={{ clipPath: "inset(0% 0% 0% 0% round 0px)" }}
@@ -266,7 +264,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
               className="absolute inset-0"
             >
               <div className={`absolute inset-0 ${reduced ? "" : "hero-kenburns-a"}`}>
-                <Image src={BG} alt="" fill priority sizes="100vw" className="scale-110 object-cover opacity-55 blur-[6px] [object-position:50%_42%]" />
+                <Image src={BG} alt="" fill sizes="100vw" className="scale-110 object-cover opacity-55 blur-[6px] [object-position:50%_42%]" />
               </div>
             </motion.div>
           </div>
@@ -275,9 +273,9 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
         {/* Editorial contrast + warm cinematic light. */}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(25,26,24,.88),rgba(25,26,24,.5)_52%,rgba(25,26,24,.18)_80%)]" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(25,26,24,.92),transparent_48%),linear-gradient(to_bottom,rgba(25,26,24,.6),transparent_24%)]" />
-        <div data-hero-glow className="pointer-events-none absolute right-[4%] top-[16%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(182,154,101,.34),transparent_65%)] blur-2xl will-change-transform" />
+        <div data-hero-glow className="pointer-events-none absolute right-[4%] top-[16%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(182,154,101,.34),transparent_65%)] blur-2xl" />
         <div data-hero-shade className="pointer-events-none absolute inset-0 bg-charcoal opacity-[0.12]" />
-        {!reduced && <div data-hero-dust className="pointer-events-none absolute inset-0 will-change-transform"><DustCanvas /></div>}
+        {!reduced && <div data-hero-dust className="pointer-events-none absolute inset-0"><DustCanvas /></div>}
         </div>
         {/* Warm light bloom at the moment of passing through the arch. */}
         <div data-hero-bloom aria-hidden="true" className="pointer-events-none absolute inset-0 z-[15] bg-[radial-gradient(circle_at_center,rgba(247,220,170,.9),rgba(182,154,101,.35)_45%,transparent_72%)] opacity-0 mix-blend-screen" />
@@ -295,7 +293,7 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
                     initial={reduced ? false : { y: "112%", rotate: 2 }}
                     animate={{ y: 0, rotate: 0 }}
                     transition={{ duration: 0.95, delay: base + 0.18 + i * 0.09, ease: EASE }}
-                    className="inline-block will-change-transform"
+                    className="inline-block"
                   >
                     {word}{i < words.length - 1 ? "\u00A0" : ""}
                   </motion.span>
@@ -323,14 +321,14 @@ export function Hero({ headline = "An Artful Expression of Taste.", subtext = "D
               <div className={`relative ${reduced ? "" : "hero-dish-sway"}`}>
                 {/* Gold arch outline, offset behind — editorial frame + depth. */}
                 <div data-hero-arch-outline aria-hidden="true" className="absolute -inset-2 translate-x-2.5 translate-y-2.5 rounded-t-full rounded-b-[28px] border border-gold opacity-45 shadow-[0_0_44px_rgba(182,154,101,.55)]" />
-                <div data-hero-dish data-hero-dish-tilt className="relative aspect-[3/4] max-h-[32svh] sm:max-h-[42svh] w-full overflow-hidden rounded-t-full rounded-b-[24px] shadow-[0_50px_90px_-18px_rgba(0,0,0,.85),0_18px_36px_rgba(0,0,0,.55)] ring-1 ring-ivory/15 will-change-transform lg:max-h-[74svh]">
-                  <div data-hero-dish-photo className="absolute inset-0 scale-[1.3] will-change-transform">
+                <div data-hero-dish data-hero-dish-tilt className="relative aspect-[3/4] max-h-[32svh] sm:max-h-[42svh] w-full overflow-hidden rounded-t-full rounded-b-[24px] shadow-[0_50px_90px_-18px_rgba(0,0,0,.85),0_18px_36px_rgba(0,0,0,.55)] ring-1 ring-ivory/15 lg:max-h-[74svh]">
+                  <div data-hero-dish-photo className="absolute inset-0 scale-[1.3]">
                   <Image
                     src={DISH}
                     alt="Sample photo of seared salmon with roasted peppers, the signature dish"
                     fill
                     priority
-                    sizes="(min-width:1024px) 55vw, 90vw"
+                    sizes="(min-width:1024px) 430px, (min-width:640px) 320px, 230px"
                     className="object-cover [object-position:38%_40%]"
                   />
                   </div>

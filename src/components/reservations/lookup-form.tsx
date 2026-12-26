@@ -31,7 +31,7 @@ export function ReservationLookupForm() {
   return (
     <div className="pt-20">
       <section className="mx-auto max-w-xl px-5 pb-28 pt-14 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park</p>
         <h1 className="display mt-5 text-6xl leading-none">Find your reservation</h1>
         <p className="mt-4 text-sm leading-7 text-charcoal/65">
           Enter your reference (for example FP-R-20261225-AB12) and the mobile

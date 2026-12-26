@@ -6,6 +6,7 @@ import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/reservations" },
   title: "Reservations",
   description: "Reserve your table at Food Park, Bangladesh. Choose a date, time and party size — requests are reviewed and confirmed by the restaurant.",
   openGraph: { title: "Reservations · Food Park", description: "Your table awaits.", images: [SAMPLE_IMAGES["table.jpg"]] },
@@ -16,7 +17,7 @@ export default async function ReservationsPage() {
   return (
     <div className="pt-20">
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Bangladesh</p>
         <div className="mt-5 grid items-end gap-8 lg:grid-cols-[1fr_380px]">
           <div>
             <h1 className="display text-6xl leading-none md:text-8xl">Your Table Awaits.</h1>

@@ -7,6 +7,7 @@ import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
+  alternates: { canonical: "/menu" },
   title: "Our Menu",
   description: "Explore the Food Park menu — starters, seafood, pasta, biryani and more, composed with intention in Bangladesh.",
   openGraph: { title: "Our Menu · Food Park", images: [SAMPLE_IMAGES["salmon.jpg"]] },
@@ -31,7 +32,7 @@ export default async function MenuPage({ searchParams }: { searchParams: Promise
     <div className="pt-20">
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <header className="mx-auto max-w-7xl px-5 pb-4 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Bangladesh</p>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
           <h1 className="display text-6xl leading-none md:text-8xl">Our Menu</h1>
           <p className="max-w-sm text-sm leading-7 text-charcoal/65">Chapters of a kitchen that cooks with intention. Search by dish or ingredient, filter by dietary needs, and add to your cart.</p>

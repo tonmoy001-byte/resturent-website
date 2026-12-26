@@ -26,7 +26,7 @@ export function LoginForm() {
   });
   return (
     <form onSubmit={submit} className="w-full max-w-md border border-charcoal/15 bg-ivory p-6 sm:p-8" noValidate>
-      <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Admin</p>
+      <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Admin</p>
       <h1 className="display mt-4 text-4xl">Sign in</h1>
       <div className="mt-6 space-y-4">
         <div>

@@ -32,7 +32,7 @@ export function AdminShell({
   const links = NAV.filter((n) => hasPermission(user.role, n.permission));
   return (
     <div className="min-h-screen bg-cream/50 lg:grid lg:grid-cols-[250px_1fr]">
-      <aside className="bg-charcoal text-ivory lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+      <aside className="surface-dark bg-charcoal text-ivory lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <div className="flex items-center justify-between px-5 py-5">
           <Link href="/admin" className="display text-2xl">Food <span className="text-gold">Park</span>
             <span className="ml-2 align-middle text-[10px] uppercase tracking-[.3em] text-ivory/60">Admin</span>
@@ -84,7 +84,7 @@ export function AdminHeader({ title, sub }: { title: string; sub?: string }) {
 export function NotConfigured() {
   return (
     <section className="mx-auto flex min-h-[82vh] max-w-3xl flex-col items-start justify-center px-5 pb-24 pt-16">
-      <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park admin</p>
+      <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park admin</p>
       <h1 className="display mt-6 text-6xl leading-none">Database not<br />configured yet.</h1>
       <div className="rule my-9 w-24" />
       <div className="max-w-xl space-y-4 leading-8 text-charcoal/70">

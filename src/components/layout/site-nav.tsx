@@ -38,7 +38,7 @@ export function SiteNav() {
   return (
     <motion.header initial={reduceMotion ? false : { y: -28, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }} className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${solid ? "bg-ivory/95 text-charcoal shadow-[0_1px_0_rgba(182,154,101,.35)] backdrop-blur" : "bg-transparent text-ivory"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-10">
-        <Link href="/" className="display whitespace-nowrap text-2xl tracking-wide md:text-3xl">Food <span className="text-gold">Park</span></Link>
+        <Link href="/" className="display whitespace-nowrap text-2xl tracking-wide md:text-3xl">Food <span className={solid ? "text-gold-deep" : "text-gold-bright"}>Park</span></Link>
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {links.map(([label, href], i) => (
             <motion.span key={href} initial={reduceMotion ? false : { opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.7 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}>

@@ -7,6 +7,7 @@ import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Contact Food Park, Bangladesh — private dining, events and enquiries. Address, phone and hours to be confirmed.",
   openGraph: { title: "Contact · Food Park", description: "We would love to hear from you.", images: [SAMPLE_IMAGES["interior.jpg"]] },
@@ -23,7 +24,7 @@ export default async function ContactPage() {
   return (
     <div className="pt-20">
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Bangladesh</p>
         <h1 className="display mt-5 text-6xl leading-none md:text-8xl">Contact</h1>
         <p className="mt-6 max-w-xl leading-8 text-charcoal/70">
           Private dining, celebrations, or simply a question about the menu —
@@ -45,11 +46,11 @@ export default async function ContactPage() {
         </div>
         <aside className="space-y-8">
           <div className="border border-charcoal/15 bg-cream/60 p-7">
-            <p className="text-xs uppercase tracking-[.3em] text-gold">Visit</p>
+            <p className="text-xs uppercase tracking-[.3em] text-gold-deep">Visit</p>
             <dl className="mt-6 space-y-5 text-sm">
               {rows.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex gap-3">
-                  <Icon size={17} className="mt-0.5 shrink-0 text-gold" />
+                  <Icon size={17} className="mt-0.5 shrink-0 text-gold-deep" />
                   <div><dt className="text-charcoal/55">{label}</dt>
                     <dd className="mt-0.5 font-medium">{value}</dd></div>
                 </div>
@@ -70,7 +71,7 @@ export default async function ContactPage() {
               className="aspect-[4/3] w-full border border-charcoal/15" />
           ) : (
             <div className="flex aspect-[4/3] w-full flex-col items-center justify-center border border-dashed border-charcoal/30 bg-cream/40 px-6 text-center">
-              <MapPin className="text-gold" size={32} strokeWidth={1.1} />
+              <MapPin className="text-gold-deep" size={32} strokeWidth={1.1} />
               <p className="display mt-4 text-2xl">Map to come</p>
               <p className="mt-2 max-w-xs text-sm leading-6 text-charcoal/60">
                 The map appears here once the restaurant&apos;s real address is

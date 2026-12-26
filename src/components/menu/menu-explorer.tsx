@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Leaf, Plus, Search, X } from "lucide-react";
 import { DishConfigurator } from "./dish-configurator";
+import { useDialog } from "@/components/ui/use-dialog";
 import { filterMenuItems, formatBDT, type MenuFilters } from "@/lib/menu/filters";
 import { DIETARY_FILTERS, type MenuCatalog, type MenuItemDTO } from "@/lib/menu/types";
 
@@ -37,6 +38,7 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
   const [dietary, setDietary] = useState<string[]>(initial.dietary ?? []);
   const [quick, setQuick] = useState<MenuItemDTO | null>(null);
   const first = useRef(true);
+  const quickRef = useDialog<HTMLDivElement>(quick !== null, () => setQuick(null));
 
   useEffect(() => {
     if (first.current) { first.current = false; return; }
@@ -57,7 +59,7 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
       {/* Sticky controls */}
       <div className="sticky top-20 z-40 -mx-5 mt-6 border-y border-gold/35 bg-ivory/95 px-5 py-3 backdrop-blur md:-mx-10 md:px-10">
         <label className="flex items-center gap-3 border border-charcoal/20 bg-ivory px-4 py-2.5">
-          <Search size={17} className="shrink-0 text-gold" />
+          <Search size={17} className="shrink-0 text-gold-deep" />
           <span className="sr-only">Search dishes or ingredients</span>
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search dishes or ingredients…"
             className="w-full bg-transparent text-sm outline-none placeholder:text-charcoal/45" />
@@ -105,7 +107,7 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
                   </button>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-3">
-                      <p className="text-[11px] uppercase tracking-[.24em] text-gold">{item.categoryName}</p>
+                      <p className="text-[11px] uppercase tracking-[.24em] text-gold-deep">{item.categoryName}</p>
                       <Badges item={item} />
                     </div>
                     <h3 className="display mt-1 text-2xl leading-tight md:text-3xl">
@@ -131,9 +133,9 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
       {/* Quick view modal */}
       <AnimatePresence>
         {quick && (
-          <motion.div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={quick.name}
+          <motion.div ref={quickRef} tabIndex={-1} className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center" role="dialog" aria-modal="true" aria-label={quick.name}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button aria-label="Close quick view" className="absolute inset-0 bg-charcoal/60" onClick={() => setQuick(null)} />
+            <button data-dialog-backdrop aria-label="Close quick view" className="absolute inset-0 bg-charcoal/60" onClick={() => setQuick(null)} />
             <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
               className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto bg-ivory">
               <div className="relative h-60 sm:h-72">
@@ -142,7 +144,7 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
                 <span className="absolute left-4 top-4"><Badges item={quick} /></span>
               </div>
               <div className="px-6 py-6 sm:px-8">
-                <p className="text-[11px] uppercase tracking-[.24em] text-gold">{quick.categoryName}</p>
+                <p className="text-[11px] uppercase tracking-[.24em] text-gold-deep">{quick.categoryName}</p>
                 <div className="mt-1 flex flex-wrap items-baseline justify-between gap-3">
                   <h3 className="display text-4xl">{quick.name}</h3>
                   <p className="text-olive">{formatBDT(quick.price)}{quick.isSample ? " sample" : ""}</p>
@@ -154,7 +156,7 @@ export function MenuExplorer({ catalog, initial }: { catalog: MenuCatalog; initi
                   {quick.preparationInfo && <> · {quick.preparationInfo}</>}
                 </p>
                 <div className="mt-6"><DishConfigurator item={quick} compact /></div>
-                <Link href={`/menu/${quick.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-[.16em] text-olive hover:text-gold">
+                <Link href={`/menu/${quick.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm uppercase tracking-[.16em] text-olive hover:text-gold-deep-deep">
                   Full details <ArrowRight size={15} />
                 </Link>
               </div>

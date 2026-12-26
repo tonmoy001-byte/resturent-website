@@ -6,6 +6,7 @@ import { SAMPLE_IMAGES } from "../../lib/sample-images";
 
 export const revalidate = 300;
 export const metadata: Metadata = {
+  alternates: { canonical: "/gallery" },
   title: "Gallery",
   description: "Food, interior, kitchen, events and dining moments at Food Park, Bangladesh.",
   openGraph: { title: "Gallery · Food Park", description: "Moments, composed.", images: [SAMPLE_IMAGES["interior.jpg"]] },
@@ -17,7 +18,7 @@ export default async function GalleryPage() {
   return (
     <div className="pt-20">
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-14 md:px-10 md:pt-20">
-        <p className="text-xs uppercase tracking-[.35em] text-gold">Food Park · Bangladesh</p>
+        <p className="text-xs uppercase tracking-[.35em] text-gold-deep">Food Park · Bangladesh</p>
         <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
           <h1 className="display text-6xl leading-none md:text-8xl">Gallery</h1>
           <p className="max-w-sm text-sm leading-7 text-charcoal/65">
